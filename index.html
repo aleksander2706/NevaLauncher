@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; img-src 'self' * data: https:; connect-src 'self' https:; object-src 'none'; base-uri 'self';">
+  <title>NevaLauncher</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="renderer.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="titlebar">
+      <div class="titlebar-brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5 12 2l8 3.5v13L12 22l-8-3.5z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4.5 5.7 7.5 3.5 7.5-3.5M12 9.2V21" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8 3.8 8 3.5" stroke="currentColor" stroke-width="1.2"/></svg>
+        </div>
+        <span>NEVA <b>LAUNCHER</b></span>
+        <span class="titlebar-version">Beta 1.0</span>
+      </div>
+      <div class="window-controls">
+        <button class="window-control help-control" id="helpButton" aria-label="Открыть обучение" title="Обучение">?</button>
+        <button class="window-control" id="minimizeButton" aria-label="Свернуть">─</button>
+        <button class="window-control" id="maximizeButton" aria-label="Развернуть">□</button>
+        <button class="window-control close-control" id="closeButton" aria-label="Закрыть">×</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <div class="workspace-background" aria-hidden="true">
+        <img src="assets/bg.png" alt="">
+      </div>
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <button class="profile-mini account-open-trigger" id="openAccountManagerButton" type="button" aria-label="Выбрать аккаунт Minecraft">
+            <img class="sidebar-account-avatar" id="sidebarAccountAvatar" src="assets/steve.png" alt="Голова скина аккаунта">
+            <span class="profile-mini-copy">
+              <strong id="sidebarNickname">Нет аккаунта</strong>
+              <span id="sidebarAccountType">Выбрать аккаунт</span>
+            </span>
+            <span class="online-indicator"></span>
+          </button>
+
+          <div class="nav-caption">МЕНЮ</div>
+          <nav class="main-nav" aria-label="Главная навигация">
+            <button class="nav-item active" data-page="play">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <span>Играть</span>
+            </button>
+            <button class="nav-item" data-page="versions">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h14M8 3v4m8 3v4m-5 3v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span>Версии</span>
+              <span class="nav-count" id="versionNavCount">—</span>
+            </button>
+            <button class="nav-item" data-page="mods">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4v6h5v5h6v-5h5V9h-5V4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <span>Моды и сборки</span>
+              <span class="nav-count" id="modsNavCount">0</span>
+            </button>
+            <button class="nav-item" data-page="profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.7-3.3 3.1-5 7-5s6.3 1.7 7 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span>Профиль</span>
+            </button>
+            <button class="nav-item" data-page="worlds">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h3v3H8zm5 0h3v3h-3zm-5 5h3v2H8zm5 0h3v2h-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <span>Миры и скриншоты</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <button class="nav-item settings-nav" data-page="settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m19.4 13.5 1.1.9-1.6 2.8-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.2 1.5h-3.3l-.2-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.6-2.8 1.1-.9a7.3 7.3 0 0 1 0-1.9l-1.1-.9 1.6-2.8 1.4.5a7.8 7.8 0 0 1 1.6-.9l.2-1.5h3.3l.2 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.6 2.8-1.1.9a7.3 7.3 0 0 1 0 1.9Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" transform="translate(-1.3 -1.2)"/></svg>
+            <span>Настройки</span>
+          </button>
+          <div class="sidebar-footer">
+            <div class="footer-dot"></div>
+            <span id="connectionLabel">Подключение к Mojang</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="page active" id="page-play">
+          <div class="play-topline">
+            <div class="heading-status play-status-glass" role="status" aria-live="polite">
+              <span class="status-pulse"></span>
+              <span id="mainStatus">Готов к запуску</span>
+            </div>
+          </div>
+
+          <section class="favorite-server-widget" aria-label="Избранные серверы">
+            <div class="favorite-server-widget-head">
+              <span class="favorite-server-widget-title">ИЗБРАННЫЕ СЕРВЕРЫ</span>
+              <button class="text-action" id="refreshFavoriteServersButton" title="Проверить онлайн" aria-label="Проверить онлайн серверов">↻</button>
+            </div>
+            <div class="favorite-servers-list" id="favoriteServersList"><div class="mods-empty-state">Добавь серверы в настройках.</div></div>
+          </section>
+
+          <div class="play-atmosphere-space" aria-hidden="true"></div>
+
+          <section class="launch-dock" aria-label="Панель запуска Minecraft">
+            <div class="dock-player-column">
+              <button class="dock-player-identity account-open-trigger" id="openAccountManagerDockButton" type="button" aria-label="Открыть менеджер аккаунтов">
+                <span class="dock-skin-frame">
+                  <img class="account-head-image" id="accountMainAvatar" src="assets/steve.png" alt="2D-голова скина выбранного аккаунта">
+                </span>
+                <span class="dock-player-copy">
+                  <span class="dock-overline">АККАУНТ MINECRAFT</span>
+                  <strong id="accountMainName">Нет аккаунта</strong>
+                  <small class="account-type-badge offline" id="accountMainType">Выбери способ входа</small>
+                </span>
+                <span class="account-open-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div class="legacy-nickname-field" aria-hidden="true">
+                <label class="dock-field-label" for="nicknameInput">Ник игрока</label>
+                <div class="dock-nickname-wrap">
+                  <input id="nicknameInput" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Например, Alex_01" aria-label="Ник игрока">
+                  <span>3–16</span>
+                </div>
+              </div>
+              <div class="dock-version-head">
+                <label class="dock-field-label" for="playVersionSelect">Версия Minecraft</label>
+                <button class="text-action" id="openVersionsButton">Все версии <span>↗</span></button>
+              </div>
+              <div class="select-wrap dock-select-wrap">
+                <select id="playVersionSelect" aria-label="Выберите версию">
+                  <option value="">Загрузка списка…</option>
+                </select>
+                <span class="select-chevron">⌄</span>
+              </div>
+              <div class="selected-version-meta dock-version-meta">
+                <span class="version-chip" id="selectedTypeChip">RELEASE</span>
+                <span id="selectedVersionDate">Выберите версию из списка</span>
+              </div>
+              <button class="nav-item dock-loader-link" data-page="mods" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4v6h5v5h6v-5h5V9h-5V4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                <span>Выбрать загрузчик</span><span class="dock-link-arrow">↗</span>
+              </button>
+            </div>
+
+            <div class="dock-play-column">
+              <div class="dock-ready-label"><span class="dock-ready-dot"></span> ГОТОВ К ИГРЕ</div>
+              <button class="launch-button" id="launchButton" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z" fill="currentColor"/></svg>
+                <span>Играть</span>
+                <span class="launch-arrow">→</span>
+              </button>
+              <div class="dock-runtime-row">
+                <span id="launchJavaLabel">Java не проверена</span>
+                <i></i>
+                <span id="launchRamLabel">ОЗУ: 4 ГБ</span>
+              </div>
+              <button class="stop-button hidden" id="stopButton">Остановить игру</button>
+            </div>
+
+            <div class="dock-tools-column">
+              <div class="dock-tools-caption">БЫСТРЫЕ ДЕЙСТВИЯ</div>
+              <button class="outline-button optimize-button dock-optimize-button" id="optimizeButton" title="Установить Sodium, Lithium и FerriteCore в выбранный Fabric-профиль">
+                <span class="optimize-glyph">✦</span>
+                <span>Оптимизация в 1 клик</span>
+              </button>
+              <button class="outline-button dock-settings-button" type="button" data-open-settings>
+                <span class="folder-glyph">⚙</span>
+                <span>Настройки игры</span>
+                <span class="dock-link-arrow">↗</span>
+              </button>
+              <div class="dock-tools-hint">Sodium · Lithium · FerriteCore</div>
+            </div>
+          </section>
+
+          <details class="console-glass-panel">
+            <summary><span class="console-summary-left"><span class="console-summary-dot"></span> Журнал запуска</span><span id="consoleStatus">Ожидание запуска</span><span class="console-summary-chevron">⌄</span></summary>
+            <div class="console-body" id="consoleOutput" aria-live="polite">
+              <div class="log-line system"><span class="log-time">SYSTEM</span><span>Neva Launcher готов к работе. Выберите версию Minecraft.</span></div>
+            </div>
+            <div class="console-footer"><span class="console-indicator"></span><span>Сообщения запуска и диагностика</span><button class="text-action" id="clearLogsButton">Очистить <span>⌫</span></button></div>
+          </details>
+
+          <div class="runtime-mirror" aria-hidden="true">
+            <span id="quickRamValue">4 ГБ</span>
+            <span id="quickJavaValue">Проверяем Java…</span>
+            <span id="quickVersionCount">Загрузка…</span>
+            <button type="button" id="quickVersionsButton" tabindex="-1">Версии</button>
+          </div>
+        </section>
+
+        <section class="page" id="page-versions">
+          <div class="page-heading compact-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> КАТАЛОГ MOJANG</div>
+              <h1>Версии <span>Minecraft.</span></h1>
+              <p class="page-subtitle">Список обновляется напрямую из официального манифеста Mojang.</p>
+            </div>
+            <button class="outline-button" id="refreshVersionsButton"><span>↻</span> Обновить список</button>
+          </div>
+          <section class="panel versions-panel">
+            <div class="versions-toolbar">
+              <div class="filter-tabs" role="tablist" aria-label="Фильтр версий">
+                <button class="filter-tab active" data-filter="release">Релизы</button>
+                <button class="filter-tab" data-filter="snapshot">Снапшоты</button>
+                <button class="filter-tab" data-filter="old">Старые</button>
+              </div>
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <input type="search" id="versionSearch" placeholder="Поиск версии…" autocomplete="off">
+                <kbd>⌘ K</kbd>
+              </div>
+            </div>
+            <div class="catalog-meta">
+              <span id="versionResultsCount">Загрузка списка версий…</span>
+              <span id="manifestUpdated">Источник: Mojang</span>
+            </div>
+            <div class="version-list" id="versionList">
+              <div class="empty-state">Получаем список версий…</div>
+            </div>
+            <div class="catalog-footer">
+              <span id="versionFooterHint">Новые релизы появятся автоматически после обновления манифеста.</span>
+              <button class="outline-button small-outline" id="loadMoreVersionsButton">Показать ещё</button>
+            </div>
+          </section>
+        </section>
+
+        <section class="page" id="page-mods">
+          <div class="page-heading compact-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> СООБЩЕСТВО И ТВОРЧЕСТВО</div>
+              <h1>Моды <span>и сборки.</span></h1>
+              <p class="page-subtitle">Устанавливай загрузчики, моды и целые сборки в изолированные игровые профили.</p>
+            </div>
+            <div class="mods-page-status"><span class="mods-status-dot"></span><span id="modsOperationStatus">Мастерская готова</span></div>
+          </div>
+
+          <section class="panel mods-context-panel">
+            <div class="mods-context-copy">
+              <div class="section-kicker">АКТИВНЫЙ ИГРОВОЙ ПРОФИЛЬ</div>
+              <strong id="modsActiveInstanceName">Профиль ещё не выбран</strong>
+              <span id="modsActiveInstanceMeta">Сначала создай профиль Fabric, Forge, NeoForge или Quilt либо импортируй сборку.</span>
+            </div>
+            <div class="mods-context-actions">
+              <label class="visually-hidden" for="modInstanceSelect">Выбрать профиль игры</label>
+              <select id="modInstanceSelect"><option value="">Нет установленных профилей</option></select>
+              <button class="outline-button" id="refreshInstancesButton">Обновить</button>
+            </div>
+          </section>
+
+          <div class="mods-workspace-grid">
+            <section class="panel loader-installer-panel">
+              <div class="panel-heading">
+                <div>
+                  <div class="section-kicker">01 / ЗАГРУЗЧИКИ</div>
+                  <h2>Создать игровой профиль</h2>
+                </div>
+                <span class="mods-panel-index">01</span>
+              </div>
+              <p class="settings-description">Установщик создаст отдельную папку игры. Моды, настройки, ресурсы и сохранения этого профиля не будут смешиваться с другими.</p>
+              <label class="field-label" for="loaderMinecraftVersionSelect">Версия Minecraft</label>
+              <select class="mods-field" id="loaderMinecraftVersionSelect"><option value="">Загружаем версии…</option></select>
+              <div class="mods-loader-fields">
+                <div>
+                  <label class="field-label" for="loaderTypeSelect">Загрузчик</label>
+                  <select class="mods-field" id="loaderTypeSelect"><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option></select>
+                </div>
+                <div>
+                  <label class="field-label" for="loaderInstanceName">Название профиля</label>
+                  <input class="mods-field" id="loaderInstanceName" type="text" maxlength="64" placeholder="Например, Survival+">
+                </div>
+              </div>
+              <button class="launch-button mods-primary-action" id="installLoaderButton"><span>Установить загрузчик</span><span class="launch-arrow">→</span></button>
+              <div class="mods-helper" id="loaderInstallHint">Понадобится интернет и подходящая версия Java. Установщик загрузчика будет скачан с официального источника.</div>
+            </section>
+
+            <section class="panel managed-mods-panel">
+              <div class="panel-heading">
+                <div>
+                  <div class="section-kicker">02 / УПРАВЛЕНИЕ</div>
+                  <h2>Установленные моды</h2>
+                </div>
+                <span class="mods-count-pill" id="managedModsCount">0 ФАЙЛОВ</span>
+              </div>
+              <div class="managed-mods-list" id="managedModsList">
+                <div class="mods-empty-state">Выбери профиль игры, чтобы увидеть его папку mods.</div>
+              </div>
+              <div class="mods-helper">Выключение мода переименовывает файл в .jar.disabled. Для удаления файл стирается только из папки выбранного профиля.</div>
+            </section>
+          </div>
+
+          <section class="panel mods-catalog-panel">
+            <div class="mods-section-heading">
+              <div>
+                <div class="section-kicker">03 / КАТАЛОГ</div>
+                <h2>Найти мод</h2>
+                <p>Подбор файлов выполняется с учётом версии Minecraft. Шейдерам дополнительно нужен совместимый рендерер (например, Iris).</p>
+              </div>
+              <div class="catalog-provider-control">
+                <label for="modsProviderSelect">ПЛАТФОРМА</label>
+                <select id="modsProviderSelect" class="mods-field"><option value="modrinth">Modrinth</option><option value="curseforge">CurseForge</option></select>
+              </div>
+            </div>
+            <div class="catalog-kind-tabs" role="tablist" aria-label="Тип контента Modrinth">
+              <button class="catalog-kind-tab active" data-content-kind="mod" type="button">Моды</button>
+              <button class="catalog-kind-tab" data-content-kind="resourcepack" type="button">Ресурспаки</button>
+              <button class="catalog-kind-tab" data-content-kind="shader" type="button">Шейдеры</button>
+            </div>
+            <div class="mods-search-row">
+              <input id="modsSearchInput" class="mods-field" type="search" placeholder="Название мода, например Sodium или JEI…" autocomplete="off">
+              <button class="outline-button" id="searchModsButton">Найти моды</button>
+            </div>
+            <div class="mods-results-meta"><span id="modsSearchMeta">Выбери профиль игры и введи запрос.</span><span>ФИЛЬТРЫ: ВЕРСИЯ + ЗАГРУЗЧИК</span></div>
+            <div class="mods-search-results" id="modsCatalogResults"><div class="mods-empty-state">Моды появятся здесь после поиска.</div></div>
+          </section>
+
+          <section class="panel modpacks-panel">
+            <div class="mods-section-heading">
+              <div>
+                <div class="section-kicker">04 / MODPACKS</div>
+                <h2>Сборки модов</h2>
+                <p>Ищи готовые сборки или импортируй локальный .mrpack / CurseForge ZIP.</p>
+              </div>
+              <button class="outline-button import-pack-button" id="importModpackButton"><span>＋</span> Импортировать из файла</button>
+            </div>
+            <div class="mods-search-row">
+              <input id="packsSearchInput" class="mods-field" type="search" placeholder="Поиск сборок: приключения, техника, магия…" autocomplete="off">
+              <button class="outline-button" id="searchPacksButton">Найти сборки</button>
+            </div>
+            <div class="mods-results-meta"><span id="packsSearchMeta">Онлайн-сборка будет установлена в отдельный игровой профиль.</span><span>MODRINTH / CURSEFORGE</span></div>
+            <div class="mods-search-results pack-search-results" id="packsCatalogResults"><div class="mods-empty-state">Начни поиск или импортируй сборку из файла.</div></div>
+          </section>
+
+          <section class="panel instances-panel">
+            <div class="panel-heading">
+              <div>
+                <div class="section-kicker">05 / БИБЛИОТЕКА ПРОФИЛЕЙ</div>
+                <h2>Твои игровые профили</h2>
+              </div>
+              <div class="instance-library-actions">
+                <button class="outline-button small-outline" id="exportInstanceButton">Поделиться сборкой</button>
+                <button class="outline-button small-outline" id="importInstanceArchiveButton">Импортировать сборку</button>
+                <button class="outline-button small-outline" id="refreshInstanceLibraryButton">Обновить список</button>
+              </div>
+            </div>
+            <div class="instance-library-list" id="instanceLibraryList"><div class="mods-empty-state">Пока нет созданных профилей.</div></div>
+          </section>
+        </section>
+
+        <section class="page" id="page-profile">
+          <div class="page-heading compact-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> ИГРОВОЙ АККАУНТ</div>
+              <h1>Твой <span>профиль.</span></h1>
+              <p class="page-subtitle">Ник, внешний вид персонажа и установка локальной поддержки скинов.</p>
+            </div>
+            <div class="profile-status-pill"><span></span> ЛОКАЛЬНЫЙ ПРОФИЛЬ</div>
+          </div>
+
+          <div class="profile-layout">
+            <section class="panel skin-preview-panel">
+              <div class="panel-heading">
+                <div>
+                  <div class="section-kicker">01 / ПРЕДПРОСМОТР</div>
+                  <h2>Твой персонаж</h2>
+                </div>
+                <span class="preview-type-tag" id="skinPreviewType">STEVE MODEL</span>
+              </div>
+              <div class="skin-canvas-stage">
+                <div class="skin-stage-grid"></div>
+                <canvas id="skinPreviewCanvas" width="360" height="420" aria-label="Трёхмерный предпросмотр скина"></canvas>
+                <div class="skin-stage-caption"><span class="stage-caption-dot"></span><span id="skinPreviewCaption">ЗАГРУЗИ СВОЙ PNG-СКИН</span></div>
+              </div>
+              <div class="skin-preview-foot">
+                <div class="preview-foot-copy">
+                  <span id="skinPreviewDetails">Локальная текстура не загружена</span>
+                </div>
+              </div>
+            </section>
+
+            <div class="profile-controls-column">
+              <section class="panel profile-edit-panel">
+                <div class="panel-heading">
+                  <div>
+                    <div class="section-kicker">02 / ИДЕНТИФИКАЦИЯ</div>
+                    <h2>Имя игрока</h2>
+                  </div>
+                  <span class="profile-mini-mark">NV</span>
+                </div>
+                <label class="field-label" for="profileNicknameInput">Игровой ник</label>
+                <div class="profile-name-row">
+                  <input id="profileNicknameInput" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Например, Alex_01">
+                  <button class="outline-button" id="saveProfileNicknameButton">Сохранить</button>
+                </div>
+                <div class="profile-name-meta"><span>3–16 символов</span><span>A–Z · 0–9 · _</span></div>
+                <div class="profile-identity-line"><span class="profile-identity-avatar" id="profileIdentityAvatar">P</span><div><strong id="profileNickname">Player</strong><small>Офлайн-профиль Neva</small></div><i></i></div>
+                <button class="text-action profile-advanced-link" id="editProfileButton">Открыть настройки ника и RAM <span>↗</span></button>
+              </section>
+
+              <section class="panel skin-upload-panel">
+                <div class="panel-heading">
+                  <div>
+                    <div class="section-kicker">03 / ПЕРСОНАЛИЗАЦИЯ</div>
+                    <h2>Свой скин</h2>
+                  </div>
+                  <span class="skin-file-icon">PNG</span>
+                </div>
+                <p class="settings-description">Выбери PNG-текстуру Minecraft. Поддерживаются классические и Slim-модели, включая HD-текстуры.</p>
+                <div class="skin-file-row">
+                  <div class="skin-file-preview"><img id="skinFileThumbnail" alt="Миниатюра загруженного скина" hidden><span id="skinFilePlaceholder">PNG</span></div>
+                  <div class="skin-file-info"><strong id="skinFileName">Скин не выбран</strong><span id="skinFileDimensions">64×64 или HD</span></div>
+                  <span class="skin-file-state" id="skinFileState">НЕТ ФАЙЛА</span>
+                </div>
+                <div class="skin-model-row">
+                  <label for="skinModelSelect">Модель рук</label>
+                  <select id="skinModelSelect"><option value="classic">Classic / Steve</option><option value="slim">Slim / Alex</option></select>
+                </div>
+                <div class="skin-upload-actions">
+                  <button class="launch-button skin-upload-button" id="chooseSkinButton"><span>Выбрать PNG-скин</span><span class="launch-arrow">↑</span></button>
+                  <button class="outline-button" id="resetSkinButton" disabled>Сбросить</button>
+                </div>
+                <p class="skin-upload-note">Файл сохраняется в папке данных лаунчера. Исходный файл на компьютере не изменяется.</p>
+              </section>
+            </div>
+          </div>
+
+          <section class="panel in-game-skin-panel">
+            <div class="in-game-skin-copy">
+              <div class="section-kicker">04 / В ИГРЕ</div>
+              <h2>Отображение скина в Minecraft</h2>
+              <p>Лаунчер установит Fabric и совместимый CustomSkinLoader для выбранной версии. После установки игра будет запускаться через отдельный Fabric-профиль, а твой PNG попадёт в локальный каталог скинов.</p>
+              <div class="skin-support-meta"><span class="support-meta-dot"></span><span id="skinSupportStatus">Поддержка скина ещё не установлена</span></div>
+            </div>
+            <div class="in-game-skin-action">
+              <div class="skin-install-version"><span>ВЫБРАННАЯ ВЕРСИЯ</span><strong id="skinInstallVersionLabel">Не выбрана</strong></div>
+              <button class="launch-button install-skin-button" id="installSkinSupportButton"><span>Установить поддержку</span><span class="launch-arrow">→</span></button>
+              <span class="skin-install-hint" id="skinInstallHint">Понадобится интернет и установленная Java.</span>
+            </div>
+          </section>
+
+          <div class="profile-disclaimer"><span>i</span><p>Локальный скин виден на этом компьютере в одиночной игре и при подключении к серверу. Чтобы другие игроки тоже видели его, у них должна быть совместимая система получения скинов или серверная поддержка пользовательских скинов. CustomSkinLoader — клиентский мод и не заменяет авторизацию Microsoft/Mojang.</p></div>
+        </section>
+
+        <section class="page" id="page-worlds">
+          <div class="page-heading compact-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> ЛИЧНЫЕ МИРЫ</div>
+              <h1>Миры и <span>скриншоты.</span></h1>
+              <p class="page-subtitle">Просматривай свои сохранения, открывай скриншоты и делай резервные копии миров.</p>
+            </div>
+            <div class="worlds-toolbar"><select class="mods-field" id="worldsInstanceSelect"><option value="">Основной Minecraft</option></select><button class="outline-button" id="refreshWorldsButton">Обновить</button></div>
+          </div>
+          <section class="panel worlds-panel">
+            <div class="panel-heading"><div><div class="section-kicker">01 / SINGLEPLAYER</div><h2>Одиночные миры</h2></div><span class="mods-count-pill" id="worldsCount">0 миров</span></div>
+            <div class="worlds-list" id="worldsList"><div class="mods-empty-state">Здесь появятся твои одиночные миры.</div></div>
+          </section>
+          <section class="panel screenshots-panel">
+            <div class="panel-heading"><div><div class="section-kicker">02 / ГАЛЕРЕЯ</div><h2>Скриншоты</h2></div><span class="mods-count-pill" id="screenshotsCount">0 скриншотов</span></div>
+            <div class="screenshots-grid" id="screenshotsGrid"><div class="mods-empty-state">Скриншоты появятся здесь после первого снимка в игре.</div></div>
+          </section>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-heading compact-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> ПЕРСОНАЛИЗАЦИЯ</div>
+              <h1>Настройки <span>лаунчера.</span></h1>
+              <p class="page-subtitle">Выдели ресурсы и укажи среду Java для запуска Minecraft.</p>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <section class="panel settings-panel">
+              <div class="panel-heading">
+                <div>
+                  <div class="section-kicker">01 / ПРОИЗВОДИТЕЛЬНОСТЬ</div>
+                  <h2>Оперативная память</h2>
+                </div>
+                <div class="ram-value" id="ramValue">4 <small>ГБ</small></div>
+              </div>
+              <p class="settings-description">Максимальный объём RAM, который будет доступен Minecraft. Не выделяй игре всю память компьютера — оставь запас для Windows и лаунчера.</p>
+              <input type="range" id="ramSlider" min="2" max="16" step="1" value="4">
+              <div class="range-labels"><span>2 ГБ</span><span id="ramMaxLabel">16 ГБ</span></div>
+              <div class="ram-recommendation"><span class="recommendation-dot"></span><span id="ramRecommendation">Для обычной игры обычно достаточно 4–6 ГБ.</span></div>
+            </section>
+
+            <section class="panel settings-panel java-settings">
+              <div class="panel-heading">
+                <div>
+                  <div class="section-kicker">02 / JAVA RUNTIME</div>
+                  <h2>Среда Java</h2>
+                </div>
+                <div class="java-status-icon">J</div>
+              </div>
+              <p class="settings-description">Лаунчер пытается найти Java автоматически. Для современных версий Minecraft (1.20.5 и новее) нужна Java 21 или новее.</p>
+              <div class="java-detection" id="javaDetection">
+                <div class="java-detection-icon">J</div>
+                <div class="java-detection-copy"><strong id="javaVersionLabel">Ищем Java…</strong><span id="javaPathLabel">Проверка системных путей</span></div>
+                <span class="detection-state" id="javaState">…</span>
+              </div>
+              <div class="java-actions">
+                <button class="outline-button" id="detectJavaButton">Найти автоматически</button>
+                <button class="outline-button" id="chooseJavaButton">Выбрать файл</button>
+              </div>
+              <div class="settings-footnote">На Windows выбери файл <code>java.exe</code> внутри папки <code>bin</code>.</div>
+            </section>
+          </div>
+
+          <section class="panel settings-panel account-settings">
+            <div class="panel-heading">
+              <div>
+                <div class="section-kicker">03 / ПРОФИЛЬ</div>
+                <h2>Имя игрока</h2>
+              </div>
+            </div>
+            <div class="account-settings-row">
+              <div><strong>Никнейм</strong><p>Используется для локального офлайн-профиля.</p></div>
+              <div class="account-name-edit"><input id="settingsNicknameInput" type="text" maxlength="16" placeholder="Player"><button class="outline-button" id="saveSettingsButton">Сохранить</button></div>
+            </div>
+          </section>
+
+          <section class="panel settings-panel account-settings curseforge-settings-panel">
+            <div class="panel-heading">
+              <div>
+                <div class="section-kicker">04 / CURSEFORGE API</div>
+                <h2>API-ключ CurseForge</h2>
+              </div>
+              <span class="skin-file-icon">API</span>
+            </div>
+            <p class="settings-description">Необязательно. Modrinth работает без ключа. Для поиска и загрузки через CurseForge вставь свой личный API-ключ, полученный в CurseForge for Studios.</p>
+            <div class="curseforge-key-row">
+              <input id="curseforgeApiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Вставь API-ключ CurseForge">
+              <button class="outline-button" id="saveCurseForgeKeyButton">Сохранить ключ</button>
+            </div>
+            <div class="settings-footnote">Ключ хранится локально в настройках Neva Launcher. Не передавай его другим людям и не публикуй.</div>
+          </section>
+
+          <section class="panel settings-panel account-settings favorite-server-settings">
+            <div class="panel-heading"><div><div class="section-kicker">05 / ИЗБРАННОЕ</div><h2>Мои серверы</h2></div><span class="skin-file-icon">3 MAX</span></div>
+            <p class="settings-description">Добавь до трёх серверов. Лаунчер проверит онлайн через MCSrvStat и покажет быстрый вход на главном экране.</p>
+            <div class="favorite-server-edit-grid">
+              <div class="favorite-server-edit-row"><label>Сервер 1</label><input id="favoriteServerName1" class="mods-field" maxlength="36" placeholder="Название, например Друзья"><input id="favoriteServerAddress1" class="mods-field" maxlength="253" placeholder="play.example.net:25565"></div>
+              <div class="favorite-server-edit-row"><label>Сервер 2</label><input id="favoriteServerName2" class="mods-field" maxlength="36" placeholder="Название сервера"><input id="favoriteServerAddress2" class="mods-field" maxlength="253" placeholder="адрес или IP:порт"></div>
+              <div class="favorite-server-edit-row"><label>Сервер 3</label><input id="favoriteServerName3" class="mods-field" maxlength="36" placeholder="Название сервера"><input id="favoriteServerAddress3" class="mods-field" maxlength="253" placeholder="адрес или IP:порт"></div>
+            </div>
+            <div class="favorite-server-settings-actions"><button class="outline-button" id="saveFavoriteServersButton">Сохранить серверы</button></div>
+          </section>
+
+          <section class="panel settings-panel minimize-settings-panel">
+            <div class="panel-heading"><div><div class="section-kicker">06 / ПОВЕДЕНИЕ</div><h2>Сворачивание лаунчера</h2></div></div>
+            <label class="settings-checkbox-row"><input type="checkbox" id="minimizeOnLaunchCheckbox"><span><strong>Сворачивать лаунчер при запуске игры</strong><small>После успешного старта Minecraft окно Neva Launcher будет свёрнуто, а игра останется открытой.</small></span></label>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="screenshot-fullscreen-overlay hidden" id="screenshotFullscreenOverlay" role="dialog" aria-modal="true" aria-label="Просмотр скриншота">
+      <div class="screenshot-fullscreen-toolbar"><strong id="screenshotFullscreenTitle">Скриншот</strong><button id="closeScreenshotFullscreen" aria-label="Закрыть">×</button></div>
+      <img id="screenshotFullscreenImage" alt="Скриншот Minecraft">
+    </div>
+
+    <div class="account-overlay hidden" id="accountOverlay" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+      <section class="account-modal" role="document">
+        <header class="account-modal-header">
+          <div class="account-modal-heading">
+            <span class="account-modal-kicker">NEVA IDENTITY</span>
+            <h2 id="accountModalTitle">Выбор аккаунта</h2>
+            <p>Выбери профиль, с которым запустится Minecraft.</p>
+          </div>
+          <button class="account-modal-close" id="closeAccountModalButton" type="button" aria-label="Закрыть окно">×</button>
+        </header>
+
+        <div class="account-list-view" id="accountListView">
+          <div class="account-list" id="accountList">
+            <div class="account-empty-state"><span class="account-empty-icon">✦</span><strong>Нет добавленных аккаунтов</strong><small>Добавь автономный профиль или войди через Ely.by / Microsoft.</small></div>
+          </div>
+          <button class="account-add-button" id="openAddAccountButton" type="button"><span>＋</span> Добавить аккаунт</button>
+        </div>
+
+        <div class="account-add-view hidden" id="accountAddView">
+          <div class="account-mode-tabs" role="tablist" aria-label="Способ входа">
+            <button class="account-mode-tab active" type="button" data-account-mode="offline" role="tab" aria-selected="true">Автономно</button>
+            <button class="account-mode-tab" type="button" data-account-mode="elyby" role="tab" aria-selected="false">Ely.by</button>
+            <button class="account-mode-tab" type="button" data-account-mode="microsoft" role="tab" aria-selected="false">Microsoft</button>
+          </div>
+
+          <form class="account-auth-form" id="offlineAccountForm" autocomplete="off">
+            <label for="offlineNicknameInput">Игровой ник</label>
+            <input id="offlineNicknameInput" name="nickname" type="text" maxlength="16" minlength="3" pattern="[A-Za-z0-9_]{3,16}" placeholder="Например, Alex_01" autocomplete="off" required>
+            <small>3–16 символов: латинские буквы, цифры и подчёркивание. UUID будет создан локально.</small>
+            <button class="account-add-button account-submit-button" type="submit">Создать автономный аккаунт <span>→</span></button>
+          </form>
+
+          <form class="account-auth-form hidden" id="elyAccountForm" autocomplete="off">
+            <label for="elyLoginInput">Логин или E-mail Ely.by</label>
+            <input id="elyLoginInput" name="username" type="text" maxlength="160" placeholder="name@example.com" autocomplete="username" required>
+            <label for="elyPasswordInput">Пароль</label>
+            <input id="elyPasswordInput" name="password" type="password" maxlength="256" placeholder="Пароль аккаунта" autocomplete="current-password" required>
+            <label for="elyTotpInput">Код 2FA <span class="account-optional-label">необязательно</span></label>
+            <input id="elyTotpInput" name="totp" type="text" inputmode="numeric" maxlength="8" placeholder="Код из приложения" autocomplete="one-time-code">
+            <small>Пароль используется только для входа и не сохраняется в лаунчере.</small>
+            <button class="account-add-button account-submit-button" type="submit">Войти через Ely.by <span>→</span></button>
+          </form>
+
+          <div class="account-auth-form hidden" id="microsoftAccountForm">
+            <div class="microsoft-auth-mark">M</div>
+            <strong>Лицензионный аккаунт Minecraft</strong>
+            <p>Откроется защищённое окно Microsoft. После входа NevaLauncher сохранит токены для следующих запусков.</p>
+            <button class="account-add-button account-submit-button" id="microsoftLoginButton" type="button">Войти через Microsoft <span>→</span></button>
+          </div>
+
+          <div class="account-auth-error hidden" id="accountAuthError" role="alert"></div>
+          <div class="account-auth-progress hidden" id="accountAuthProgress"><span></span><span id="accountAuthProgressText">Подключаем аккаунт…</span></div>
+          <button class="account-back-button" id="backToAccountsButton" type="button">← Назад к аккаунтам</button>
+        </div>
+        <div class="account-modal-footnote"><span class="account-footnote-dot"></span> Пароли не сохраняются. Токены хранятся локально.</div>
+      </section>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+    <div class="guide-overlay hidden" id="guideOverlay" aria-hidden="true">
+      <div class="guide-spotlight hidden" id="guideSpotlight" aria-hidden="true"></div>
+      <section class="guide-card" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+        <div class="guide-card-top"><span id="guideProgress">ШАГ 1 ИЗ 6</span><button class="guide-close" id="guideCloseButton" aria-label="Закрыть обучение">×</button></div>
+        <h2 id="guideTitle">Добро пожаловать в Neva Launcher</h2>
+        <p id="guideText">Покажем основные элементы лаунчера и поможем начать игру.</p>
+        <div class="guide-card-actions"><button class="guide-skip" id="guideSkipButton">Пропустить</button><button class="guide-next" id="guideNextButton">Далее <span>→</span></button></div>
+      </section>
+    </div>
+
+    <div class="crash-overlay hidden" id="crashOverlay" role="dialog" aria-modal="true" aria-labelledby="crashTitle">
+      <section class="crash-modal">
+        <div class="crash-header">
+          <div class="crash-symbol">!</div>
+          <div class="crash-heading-copy"><h2 id="crashTitle">Minecraft закрылся с ошибкой</h2><p id="crashMeta">Код завершения</p></div>
+          <button class="crash-close" id="crashCloseButton" aria-label="Закрыть окно ошибки">×</button>
+        </div>
+        <div class="crash-reason" id="crashReason">Не удалось определить точную причину.</div>
+        <div class="crash-log-heading">ПОСЛЕДНИЕ СТРОКИ ЛОГА</div>
+        <pre class="crash-log" id="crashLog">Нет сохранённых строк лога.</pre>
+        <div class="crash-actions"><button class="outline-button" id="copyCrashButton">Скопировать ошибку</button><button class="crash-dismiss" id="closeCrashButton">Понятно</button></div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

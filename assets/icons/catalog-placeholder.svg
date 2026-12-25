@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Иконка проекта">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#29372f"/>
+      <stop offset="1" stop-color="#18221d"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="url(#g)" stroke="#5d7765" stroke-opacity=".55"/>
+  <path d="M17 18h30v28H17z" fill="none" stroke="#a9d8b2" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="m17 26 15 9 15-9M32 35v11" fill="none" stroke="#a9d8b2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m23 18 9 5 9-5" fill="none" stroke="#a9d8b2" stroke-width="2" stroke-linecap="round"/>
+</svg>
